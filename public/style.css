@@ -34,3 +34,28 @@ header:after{content:"";width:38px;height:38px;background:#9279bf;clip-path:poly
 #app .season-dashboard{background:#DDD1F4;color:#302b35;border:0;border-radius:16px;padding:14px;margin:10px 0 16px}#app .season-dashboard summary{list-style:none;cursor:pointer}#app .season-dashboard summary::-webkit-details-marker{display:none}#app .season-top{display:flex;align-items:center;justify-content:space-between;gap:8px}#app .season-top>div{display:grid;gap:3px}#app .season-top svg{width:82px;flex-shrink:0}#app .season-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}#app .season-mini>div{display:grid;gap:2px}#app .season-mini strong{font-size:18px}#app .season-expanded{padding-top:12px}#app .season-expanded progress{width:100%;height:8px;margin:4px 0 10px}#app .macro-card{gap:10px}#app .macro-row{display:grid;gap:4px}#app .macro-track{height:7px;background:#f1edf5;border-radius:6px;overflow:hidden}#app .macro-track i{display:block;height:100%;background:#DDD1F4;border-radius:6px}#app .macro-track.actual i{background:#9476C4}#app .insight-note{background:#F3D5E4;color:#302b35;border-radius:12px;padding:12px}#app .nutrition-settings{margin-top:16px;opacity:.85}#app .insight-food svg{max-height:150px}
 
 #app .home-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}#app .home-hero h2{font-size:20px;line-height:1.2;margin:5px 0}#app .home-streak{display:grid;text-align:center;flex-shrink:0}#app .home-streak strong{font-size:24px}#app .home-streak small{font-size:10px}#app .home-reward{display:block;width:100%;margin-top:10px;text-align:left;font-size:12px}#app .quest-row:not([data-quest]){cursor:default}#app .quest-row progress{height:5px;width:100%}#app .step-log{margin-top:12px;border-top:1px solid #c5b2e6;padding-top:10px}#app .step-log form{display:flex;align-items:end;gap:8px}#app .step-log form label{flex:1}#app .diary-date{margin:4px 0 10px;padding:2px;font-size:12px}#app .diary-date button{min-height:36px;padding:4px 12px}#app .journal-meals del{opacity:.65;font-size:10px}#nav{grid-template-columns:repeat(5,1fr)}
+
+/* Shared visual system: typography, spacing and semantic pastel surfaces */
+:root{--ink:#302b38;--muted:#686270;--lavender:#DDD1F4;--butter:#F9EDB7;--blue:#D4E4F9;--pink:#F3D5E4;--peach:#F8D8C3;--radius:16px;--space:12px}
+body{font-family:Poppins,system-ui,sans-serif;font-size:13px;line-height:1.55;color:var(--ink)}
+button,input,select,textarea{font-family:inherit;font-size:13px;line-height:1.4}button{font-weight:600}
+#app h2,#app h3,#app h4,#app summary{color:var(--ink);font-weight:600;letter-spacing:-.25px;line-height:1.35}
+#app h2{font-size:20px;margin:0 0 10px}#app h3,#app .diary-panel h3{font-size:16px;margin:0 0 8px;letter-spacing:-.25px}#app h4{font-size:11px;margin:0 0 4px;letter-spacing:.35px}
+#app small,#app .muted{font-size:11px;color:var(--muted);line-height:1.45}#app p{margin:4px 0 10px;line-height:1.55}#app summary{font-size:13px}
+#app section,#app .diary-panel,#app .flow-panel,#app .insight-card,#app .season-dashboard,#app .insight-note,#app .diary-import{border-radius:var(--radius);padding:14px;margin:10px 0;box-shadow:none}
+#app .insight-stack{gap:10px}#app .insight-stack .insight-card,#app .insight-stack .insight-note{margin:0}#app .grid,#app .insight-pair,#app .diary-actions{gap:8px}
+#app .food-panel,#app .insight-food,#app .journal-meals,#app .week-meals{background:var(--butter)!important}
+#app .sport-panel,#app .insight-move,#app .journal-movement,#app .week-sport,#app .season-dashboard,#app .home-hero{background:var(--lavender)!important}
+#app .health-panel,#app .insight-weight{background:var(--blue)!important}
+#app .feeling-panel,#app .insight-note{background:var(--pink)!important}
+#app .insight-change{background:var(--peach)!important}
+#app .home-hero:after{display:none}#app .home-hero h2{font-size:20px;max-width:none;margin:5px 0}#app .greeting h2{font-size:22px;margin:4px 0 10px}
+#app .quest-list{padding:4px 12px}#app .quest-row{padding:10px 0;gap:10px}#app .quest-row .emoji{width:36px;height:36px;border-radius:10px;font-size:19px}#app .quest-row:nth-child(1) .emoji{background:var(--lavender)}#app .quest-row:nth-child(2) .emoji{background:var(--blue)}#app .quest-row:nth-child(3) .emoji{background:var(--butter)}
+#app .number,#app .insight-number,#app .diary-total strong{font-size:26px;font-weight:600;letter-spacing:-.7px;line-height:1.2}
+#app .tile{padding:12px;min-height:84px;border-radius:12px}#app .tile-icon{font-size:18px}
+#app .journal-events,#app .journal-movement,#app .journal-meals{border-radius:10px;padding:8px}#app .journal-week{gap:10px}#app .journal-columns,#app .journal-content{gap:6px}
+#app .journal-movement h4,#app .journal-meals h4,#app .journal-events h4{font-size:10px;font-weight:600;letter-spacing:.3px;color:var(--ink)}
+#app .diary-date{font-size:12px;margin:4px 0 10px}#app .diary-date button{font-size:18px}
+#app .reset-steps{margin:8px 0 12px}#app .reset-steps button{font-size:10px}
+#app button:focus-visible,#app summary:focus-visible,nav button:focus-visible{outline:2px solid #8062b1;outline-offset:2px}
+nav button{font-size:11px;font-weight:600}dialog{font-family:inherit;color:var(--ink)}
