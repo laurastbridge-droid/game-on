@@ -26,3 +26,5 @@ header:after{content:"";width:38px;height:38px;background:#9279bf;clip-path:poly
 .macro-compare{font-size:11px;margin:8px 0}.macro-line{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:4px;padding:5px 0;border-bottom:1px solid #d9cfc5}.macro-line>*:not(:first-child){text-align:right}.macro-head{font-weight:600}.meal-history{padding:8px 10px;margin-bottom:8px;background:#fff9eb;border-radius:10px;color:#40374b}
 
 #app .journal-meals p.journal-meal-changed{background:#F8D8C3;border-radius:4px}#app .journal-meals .meal-mark{margin-left:auto;flex-shrink:0;color:#77619d;font-size:10px}#app .journal-meal-changed .meal-mark{color:#946044}
+
+.nutrition-bars{display:grid;gap:8px;margin:12px 0}.nutrition-day{display:grid;grid-template-columns:30px 1fr 100px;align-items:center;gap:6px}.nutrition-day small:last-child{text-align:right;font-size:10px}.nutrition-track{position:relative;height:9px;background:#fff9e9;border-radius:6px}.nutrition-track span{display:block;height:100%;border-radius:6px}.nutrition-track i{position:absolute;top:-3px;height:15px;border-left:1px dashed #76618d}
