@@ -1,1 +1,16 @@
-{"name":"game on.","short_name":"game on.","start_url":"/","display":"standalone","background_color":"#faf8f6","theme_color":"#faf8f6","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+  "name": "game on.",
+  "short_name": "game on.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf8f6",
+  "theme_color": "#faf8f6",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
