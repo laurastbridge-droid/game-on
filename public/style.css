@@ -69,3 +69,23 @@ nav button{font-size:11px;font-weight:600}dialog{font-family:inherit;color:var(-
 #app .daily-log-link{display:block;margin:2px 0 10px auto;background:transparent;border:0;padding:4px;font-size:11px;color:#68528c}#app .nutrition-budget{display:flex;justify-content:space-between;font-size:11px;margin:0 0 8px;gap:8px}#app .feeling-options span{min-height:40px;padding:4px 2px;font-size:10px}#app .feeling-options b{font-size:18px}#app .factor-options{display:flex;flex-wrap:wrap;gap:5px}#app .factor-options label{position:relative}#app .factor-options input{position:absolute;opacity:0;width:1px;height:1px}#app .factor-options span{display:block;border:1px solid transparent;background:#ffffff75;border-radius:20px;padding:5px 9px;font-size:11px}#app .factor-options input:checked+span{background:white;border-color:#a47a9c}#app .factor-options input:focus-visible+span{outline:2px solid #8062b1}#app .score-options span{min-height:30px;font-size:13px}#app .score-labels{display:flex;justify-content:space-between;margin-top:3px}#app .awareness-title{font-size:13px;margin:12px 0 4px;border-top:1px solid #00000012;padding-top:10px}
 
 #app .period-switch{display:flex;gap:3px;background:#eee8f5;border-radius:10px;padding:3px}#app .period-switch button{margin:0;border:0;background:transparent;padding:6px 12px;font-size:12px}#app .period-switch button[aria-pressed=true]{background:white}#app .expanded-weight svg{width:100%;height:auto;max-height:200px}#app .movement-metric{margin:10px 0}#app .movement-track{height:8px;background:#ffffff80;border-radius:8px;overflow:hidden}#app .movement-track i{display:block;height:100%;background:#9279bf;border-radius:8px}#app .movement-calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}#app .movement-calendar span{border-radius:7px;text-align:center;padding:5px;font-size:11px;background:#ffffff65}#app .movement-calendar .complete{background:#a9c8b3}#app .movement-calendar .partial{background:#edc7a8}#app .movement-calendar .unlogged{border:1px dashed #aa95c6}#app .expanded-movement,#app .expanded-weight{min-height:180px}
+
+@media(min-width:1000px){
+body{padding-left:200px}main{max-width:1440px;padding:24px 36px 40px}header{padding:0 0 18px}
+#nav{top:0;bottom:0;left:0;right:auto;width:200px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:32px 16px;gap:8px;border-top:0;border-right:1px solid #e8e1eb;box-shadow:none}
+#nav:before{content:'game on. ✳';font-size:24px;font-weight:700;letter-spacing:-1px;margin:0 8px 22px}
+#nav button{flex:0 0 auto;max-width:none;width:100%;text-align:left;font-size:14px;padding:12px 14px;margin:0;border-radius:12px}
+#nav button br{display:inline}#nav button br:after{content:' '}
+#app[data-page=log]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+#app[data-page=home]>.quest-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:transparent;border:0;padding:0}
+#app[data-page=home] .quest-row{background:white;border:1px solid #eae4e7;border-radius:16px;padding:16px;min-height:100px}
+#app[data-page=home] .week-grid{max-width:700px}#app[data-page=home] .home-hero h2{font-size:28px}#app[data-page=home] .home-reward{max-width:340px}
+#app[data-page=log]>.diary-date,#app[data-page=log]>.back-today,#app[data-page=log]>.diary-import{grid-column:1/-1}
+#app[data-page=log]>.diary-panel{margin:0;min-width:0}#app[data-page=log]>.diary-date{max-width:480px;width:100%;justify-self:center}
+#app[data-page=progress]>.insight-stack,#app[data-page=reset] .insight-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+#app[data-page=progress] .insight-food,#app[data-page=progress] .insight-note,#app[data-page=reset] .insight-food,#app[data-page=reset] .insight-note{grid-column:1/-1}
+#app[data-page=progress] .insight-food svg{max-height:230px}#app[data-page=progress] .expanded-weight svg{max-height:240px}
+#app[data-page=reset]>.flow-panel{max-width:900px;margin-inline:auto}
+#app[data-page=plan] .journal-week{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}#app[data-page=plan] .journal-day{display:flex;flex-direction:column;gap:8px;background:white;border:1px solid #eee8e5;border-radius:14px;padding:10px;min-width:0}#app[data-page=plan] .journal-date{flex-direction:row;gap:8px;width:100%;justify-content:center}#app[data-page=plan] .journal-content{width:100%}#app[data-page=plan] .journal-columns{grid-template-columns:1fr}#app[data-page=plan] .journal-events{min-height:56px}#app[data-page=plan] .journal-meals p{font-size:12px}
+}
+@media(min-width:1450px){#app[data-page=plan] .journal-week{grid-template-columns:repeat(7,minmax(0,1fr))}}
