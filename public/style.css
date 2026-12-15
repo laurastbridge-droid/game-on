@@ -59,3 +59,5 @@ button,input,select,textarea{font-family:inherit;font-size:13px;line-height:1.4}
 #app .reset-steps{margin:8px 0 12px}#app .reset-steps button{font-size:10px}
 #app button:focus-visible,#app summary:focus-visible,nav button:focus-visible{outline:2px solid #8062b1;outline-offset:2px}
 nav button{font-size:11px;font-weight:600}dialog{font-family:inherit;color:var(--ink)}
+
+#app .nutrition-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}#app .nutrition-heading h3{margin:0;flex-shrink:0}#app .nutrition-heading .diary-total{margin:0;text-align:right;font-size:10px;line-height:1.4}#app .nutrition-heading .diary-total strong{font-size:14px;letter-spacing:0;white-space:nowrap}
