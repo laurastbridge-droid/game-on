@@ -1,0 +1,21 @@
+import {readFileSync} from 'node:fs';
+import {initializeTestEnvironment,assertSucceeds,assertFails} from '@firebase/rules-unit-testing';
+import {ref,set,get,remove} from 'firebase/database';
+import test from 'node:test';
+const env=await initializeTestEnvironment({projectId:'demo-game-on',database:{host:'127.0.0.1',port:9000,rules:readFileSync('database.rules.json','utf8')}});
+test('private data, one-use invitation, sharing and revocation',async()=>{
+ const owner=env.authenticatedContext('owner').database(),nick=env.authenticatedContext('nick').database(),other=env.authenticatedContext('other').database(),anon=env.unauthenticatedContext().database();
+ const plan={start:'2027-01-03',u:Date.now(),json:'{"days":[]}'},p='households/owner/plan',member='households/owner/members/nick';
+ const code='0123456789abcdef0123456789abcdef',invite='householdInvites/'+code,token={owner:'owner',expiresAt:Date.now()+600000,claimedBy:''};
+ await assertSucceeds(set(ref(owner,'users/owner/data/main'),{weight:'TEST ONLY'}));
+ await assertFails(get(ref(nick,'users/owner/data/main')));await assertFails(set(ref(nick,'users/owner/data/main'),{}));
+ await assertSucceeds(set(ref(owner,p),plan));await assertFails(get(ref(nick,p)));await assertFails(get(ref(anon,p)));
+ await assertFails(set(ref(nick,member),code));await assertSucceeds(set(ref(owner,invite),token));await assertFails(get(ref(other,'householdInvites')));
+ await assertSucceeds(set(ref(nick,invite),{...token,claimedBy:'nick'}));await assertFails(set(ref(other,invite),{...token,claimedBy:'other'}));
+ await assertSucceeds(set(ref(nick,member),code));await assertSucceeds(remove(ref(nick,invite)));await assertFails(set(ref(other,'households/owner/members/other'),code));
+ await assertSucceeds(get(ref(nick,p)));await assertSucceeds(set(ref(nick,p),{...plan,json:'{"days":[],"test":true}'}));
+ await assertFails(set(ref(nick,p),{...plan,start:'2027-01-10'}));await assertFails(set(ref(other,p),plan));
+ await assertSucceeds(set(ref(nick,'households/owner/state/2027-01-03/ticks/rice'),1));await assertFails(get(ref(other,'households/owner/state/2027-01-03')));
+ await assertSucceeds(remove(ref(owner,'households/owner/members')));await assertFails(get(ref(nick,p)));
+});
+test.after(async()=>env.cleanup());
