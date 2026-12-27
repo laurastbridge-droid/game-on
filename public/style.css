@@ -131,3 +131,31 @@ body{padding-left:200px}main{max-width:1440px;padding:24px 36px 40px}header{padd
 @keyframes pillar-confetti{0%{opacity:0;transform:translate(0,16px) rotate(0)}18%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--spin))}}
 @media(min-width:1000px){#app .daily-pillars{padding:18px}#app .daily-pillars .quest-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#app .daily-pillars .quest-row{min-height:94px;padding:12px}}
 @media(prefers-reduced-motion:reduce){#app .daily-pillars .pillar-check,#app .win-confetti i{animation:none!important}#app .win-confetti{display:none}#app .pillars-meter span{transition:none}}
+
+/* Reward boutique */
+#app .daily-xp-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid #eae4e7;font-size:12px;color:#68528c}
+#app .shop-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#app .shop-header h2{margin:0}#app .shop-header button{font-size:12px;padding:8px 12px}
+#app .shop-xp{margin:12px 0;padding:12px;border-radius:12px;background:#fff}
+#app .shop-xp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+#app .shop-xp-grid small,#app .shop-xp-grid strong{display:block}
+#app .shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#app .shop-card{border:1px solid #eae4e7;border-radius:16px;background:white;min-width:0;overflow:hidden}
+#app .shop-card.selected{border-color:#ad91d6;box-shadow:0 0 0 1px #ad91d6}
+#app .shop-card .reward-art{height:92px;border-radius:0;background:#eee3fb;font-size:44px;overflow:hidden}
+#app .shop-card:nth-child(3n+2) .reward-art{background:#f9edb7}
+#app .shop-card:nth-child(3n) .reward-art{background:#f3d5e4}
+#app .shop-card .reward-art img{width:100%;height:100%;object-fit:cover}
+#app .shop-card-content{padding:10px}#app .shop-card h3{margin:0 0 7px;font-size:13px;overflow-wrap:anywhere;min-height:36px}
+#app .shop-price{display:grid;gap:3px}#app .shop-price small{font-size:10px}
+#app .shop-card progress{height:6px;margin:6px 0}
+#app .shop-actions{display:flex;flex-direction:column;gap:5px}
+#app .shop-actions button{margin:0;padding:6px 4px;min-height:31px;font-size:11px;width:100%}
+#app .shop-actions button[data-pick]{background:#eee5f8;color:#68528c}
+#app .shop-actions button[aria-pressed=true]{background:#ddd1f4}
+#app .shop-edit{display:flex;justify-content:space-between;gap:4px;margin-top:7px}
+#app .shop-edit button{font-size:10px;padding:3px;background:none;border:0;color:#786b83;margin:0}
+#app .reward-once{display:flex;align-items:center;gap:8px}#app .reward-once input{width:auto;margin:0}
+#app #reward-editor{width:min(420px,calc(100% - 24px));max-height:85dvh;overflow:auto}
+@media(min-width:1000px){#app .shop-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#app .shop-card .reward-art{height:132px}#app .shop-actions{flex-direction:row}#app .shop-card h3{min-height:22px;font-size:14px}}
+@media(min-width:1450px){#app .shop-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
