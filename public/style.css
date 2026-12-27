@@ -93,3 +93,41 @@ body{padding-left:200px}main{max-width:1440px;padding:24px 36px 40px}header{padd
 #app .home-hero-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}#app .guide-trigger{background:#ffffff80;border:0;border-radius:20px;padding:4px 8px;font-size:11px;color:#68528c;margin:0;min-height:28px}#app .game-guide{width:min(440px,calc(100% - 32px));max-height:85dvh;overflow:auto;border:0;border-radius:20px;padding:20px;background:#faf8f6;color:#302b38}#app .game-guide::backdrop{background:#302b3860}#app .guide-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}#app .guide-heading h3{margin:0}#app .guide-heading button{background:transparent;border:0;font-size:24px;padding:0 8px;margin:0}#app .game-guide ol{padding-left:22px;margin:8px 0 16px}#app .game-guide li{padding-left:4px;margin-bottom:9px}#app .game-guide p{font-size:12px;margin:3px 0;color:#625b69}#app .game-guide small{font-weight:600;color:#8062a6;letter-spacing:.6px}#app .guide-start{width:100%;background:#ddd1f4;color:#302b38}
 
 #app .meal-peek{margin:0;padding:0;background:transparent;border:0;box-shadow:none}#app .meal-peek summary{cursor:pointer;padding:0;font-size:inherit;list-style:none}#app .meal-peek summary::-webkit-details-marker{display:none}#app .meal-peek summary:after{content:' ▾';font-size:10px;opacity:.5}#app .meal-peek[open] summary:after{content:' ▴'}#app .meal-peek small{display:block;margin:4px 0}#app .meal-peek .meal-history{margin:5px 0}
+
+/* Home: three daily pillars */
+#app .daily-pillars{background:#fff;border:1px solid #eae4e7;border-radius:20px;padding:14px;margin:12px 0 4px;box-shadow:none}
+#app .pillars-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#app .pillars-heading h3{margin:0;font-size:15px}
+#app .pillars-count{font-size:23px;line-height:1;font-weight:700;color:#68528c;font-variant-numeric:tabular-nums}
+#app .pillars-count small{font-size:13px;font-weight:500;color:#746b7c}
+#app .pillars-meter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0}
+#app .pillar-movement{--pillar:#ddd1f4;--pillar-ink:#614288}
+#app .pillar-steps{--pillar:#d4e4f9;--pillar-ink:#345d8b}
+#app .pillar-nutrition{--pillar:#f9edb7;--pillar-ink:#795814}
+#app .pillars-meter span{height:7px;border-radius:9px;background:#eeeaf0;transition:background .25s}
+#app .pillars-meter .filled{background:var(--pillar)}
+#app .daily-pillars .quest-list{display:grid;gap:6px;padding:0;margin:0;background:transparent}
+#app .daily-pillars .quest-row{background:#faf9fb;border:1px solid #eeeaf0;border-radius:13px;padding:10px;min-height:62px;gap:8px;cursor:default}
+#app .daily-pillars .quest-row>div{min-width:0}
+#app .daily-pillars .quest-row strong{font-size:13px}
+#app .daily-pillars .quest-row small{overflow-wrap:anywhere;line-height:1.45}
+#app .daily-pillars .quest-row.is-done{background:var(--pillar);border-color:transparent}
+#app .daily-pillars .pillar-check{flex:0 0 24px;width:24px;height:24px;display:grid;place-items:center;border:1.5px solid #d6cddc;border-radius:50%;font-weight:700;font-size:15px;color:var(--pillar-ink);background:#fff}
+#app .daily-pillars .is-done .pillar-check{border-color:transparent;background:#ffffffa8}
+#app .daily-pillars .newly-done .pillar-check{animation:pillar-pop .38s cubic-bezier(.2,.8,.2,1.3) both}
+#app .daily-pillars .quest-row progress{display:block;margin:6px 0 0}
+#app .pillar-message{display:flex;align-items:center;gap:8px;padding:10px 4px 0;font-size:12px;color:#62586c;position:relative}
+#app .pillar-message div:not(.win-confetti){flex:1;min-width:0}
+#app .pillar-message small{display:block;font-size:10px;line-height:1.45}
+#app .pillar-message.daily-win{margin-top:10px;padding:12px;border-radius:13px;background:linear-gradient(110deg,#ede2ff,#fff2c2);color:#4b3760;overflow:hidden}
+#app .daily-win strong{font-size:15px}
+#app .win-star{font-size:26px;line-height:1}
+#app .win-xp{font-size:12px;white-space:nowrap;font-weight:700;background:#fff9;border-radius:20px;padding:6px 10px}
+#app .win-confetti{position:absolute;pointer-events:none;inset:0;display:grid;place-items:center}
+#app .win-confetti i{position:absolute;width:6px;height:9px;border-radius:2px;background:#a889d9;animation:pillar-confetti .9s ease-out var(--delay) both}
+#app .win-confetti i:nth-child(3n){background:#e8bc5c}
+#app .win-confetti i:nth-child(3n+1){background:#91b8e4}
+@keyframes pillar-pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes pillar-confetti{0%{opacity:0;transform:translate(0,16px) rotate(0)}18%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--spin))}}
+@media(min-width:1000px){#app .daily-pillars{padding:18px}#app .daily-pillars .quest-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#app .daily-pillars .quest-row{min-height:94px;padding:12px}}
+@media(prefers-reduced-motion:reduce){#app .daily-pillars .pillar-check,#app .win-confetti i{animation:none!important}#app .win-confetti{display:none}#app .pillars-meter span{transition:none}}
